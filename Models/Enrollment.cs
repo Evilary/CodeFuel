@@ -19,5 +19,7 @@ namespace CodeFuelApi.Models
 
         [ForeignKey("CourseId")]
         public Course? Course { get; set; }
+
+        public DateTime EnrolledAt { get; set; }
     }
 }

@@ -1,0 +1,6 @@
+@CodeFuelApi_HostAddress = http://localhost:5287
+
+GET {{CodeFuelApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

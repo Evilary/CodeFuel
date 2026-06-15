@@ -95,6 +95,11 @@ namespace CodeFuelApi.Controllers
         {
             try
             {
+                if (!CheckAdmin())
+                {
+                    return StatusCode(403, "Недостаточно прав");
+                }
+
                 course.Id = 0;
                 course.DateCreate = DateTime.Now;
 
@@ -118,6 +123,11 @@ namespace CodeFuelApi.Controllers
         {
             try
             {
+                if (!CheckAdmin())
+                {
+                    return StatusCode(403, "Недостаточно прав");
+                }
+
                 Course? oldCourse = databaseManager.Courses
                     .Where(x => x.Id == course.Id)
                     .FirstOrDefault();
@@ -153,6 +163,11 @@ namespace CodeFuelApi.Controllers
         {
             try
             {
+                if (!CheckAdmin())
+                {
+                    return StatusCode(403, "Недостаточно прав");
+                }
+
                 Course? course = databaseManager.Courses
                     .Where(x => x.Id == id)
                     .FirstOrDefault();
@@ -171,6 +186,19 @@ namespace CodeFuelApi.Controllers
             {
                 return StatusCode(501, exp.Message);
             }
+        }
+
+        private bool CheckAdmin()
+        {
+            string token = Request.Headers["token"].ToString();
+            int? userId = JwtToken.GetUserIdFromToken(token);
+
+            if (userId == null)
+            {
+                return false;
+            }
+
+            return databaseManager.Users.Any(x => x.Id == userId && x.Role == "admin");
         }
     }
 }

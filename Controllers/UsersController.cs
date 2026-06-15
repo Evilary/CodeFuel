@@ -25,6 +25,11 @@ namespace CodeFuelApi.Controllers
         {
             try
             {
+                if (!CheckAdmin())
+                {
+                    return StatusCode(403, "Недостаточно прав");
+                }
+
                 var users = databaseManager.Users
                     .OrderBy(x => x.Id)
                     .Select(x => new
@@ -43,6 +48,19 @@ namespace CodeFuelApi.Controllers
             {
                 return StatusCode(501, exp.Message);
             }
+        }
+
+        private bool CheckAdmin()
+        {
+            string token = Request.Headers["token"].ToString();
+            int? userId = JwtToken.GetUserIdFromToken(token);
+
+            if (userId == null)
+            {
+                return false;
+            }
+
+            return databaseManager.Users.Any(x => x.Id == userId && x.Role == "admin");
         }
     }
 }

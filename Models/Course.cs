@@ -24,5 +24,7 @@ namespace CodeFuelApi.Models
         public List<Lesson>? Lessons { get; set; }
 
         public List<Enrollment>? Enrollments { get; set; }
+
+        public DateTime CreatedAt { get; set; }
     }
 }
